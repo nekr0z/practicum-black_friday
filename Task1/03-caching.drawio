@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" type="device" version="24.6.4">
+  <diagram name="Шардирование, репликация и кеширование" id="-H_mtQnk-PTXWXPvYvuk">
+    <mxGraphModel dx="1280" dy="815" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="815" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Шардирование, репликация и кеширование" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=32;fontColor=#203748;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="description" value="Коллекция &lt;b&gt;somedb.helloDoc&lt;/b&gt; распределена между двумя шардами по хешу поля &lt;b&gt;name&lt;/b&gt;." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=17;fontColor=#435B6B;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="42" y="69" width="1196" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="shard1RS" value="Шард 1 · набор реплик shard1RS" style="rounded=1;arcSize=6;container=1;collapsible=0;recursiveResize=0;html=1;fillColor=#F3F8F5;strokeColor=#8EB8A1;strokeWidth=1.4;fontColor=#20563F;fontSize=16;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="580" height="312" as="geometry" />
+        </mxCell>
+        <mxCell id="zA23MoTUsTF4_91t8viU-2" value="&lt;b&gt;shard1-1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · PRIMARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#DCEFE3;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard1RS">
+          <mxGeometry x="194" y="49" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shard2RS" value="Шард 2 · набор реплик shard2RS" style="rounded=1;arcSize=6;container=1;collapsible=0;recursiveResize=0;html=1;fillColor=#F3F8F5;strokeColor=#8EB8A1;strokeWidth=1.4;fontColor=#20563F;fontSize=16;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="660" y="430" width="580" height="312" as="geometry" />
+        </mxCell>
+        <mxCell id="shard2-1" value="&lt;b&gt;shard2-1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · PRIMARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#DCEFE3;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard2RS">
+          <mxGeometry x="194" y="49" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="configRS" value="Метаданные · configRS" style="rounded=1;arcSize=6;container=1;collapsible=0;recursiveResize=0;html=1;fillColor=#F2F6F9;strokeColor=#9EB4C3;strokeWidth=1.4;fontColor=#385970;fontSize=16;fontStyle=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="958" y="235" width="280" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="configSrv" value="&lt;b&gt;configSrv&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · configsvr&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E4EDF3;strokeColor=#426779;strokeWidth=1.6;fontColor=#203748;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="configRS">
+          <mxGeometry x="48" y="41" width="184" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Клиент&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#FFFFFF;strokeColor=#8495A1;strokeWidth=1.6;fontColor=#435B6B;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="65" y="145" width="172" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="zA23MoTUsTF4_91t8viU-3" value="&lt;b&gt;pymongo-api&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;FastAPI&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#234862;strokeColor=#234862;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="530" y="136" width="220" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="mongos" value="&lt;b&gt;mongos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Маршрутизатор MongoDB&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=15;fillColor=#E2EFF4;strokeColor=#426779;strokeWidth=1.6;fontColor=#203748;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="530" y="281" width="220" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="client-api" value="Вызывает API&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;HTTP · TCP 8080&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#426779;strokeWidth=1.6;fontColor=#426779;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="client" target="zA23MoTUsTF4_91t8viU-3" parent="1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zA23MoTUsTF4_91t8viU-4" value="При промахе и для остальных запросов&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;MongoDB · TCP 27017&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#426779;strokeWidth=1.6;fontColor=#426779;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="zA23MoTUsTF4_91t8viU-3" target="mongos" parent="1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="144" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="router-config" value="Читает карту шардов&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;MongoDB · TCP 27019&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#426779;strokeWidth=1.6;fontColor=#426779;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="mongos" target="configSrv" parent="1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-7" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="router-shard1" value="Направляет запрос&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;MongoDB · TCP 27018&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#426779;strokeWidth=1.6;fontColor=#426779;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="mongos" target="zA23MoTUsTF4_91t8viU-2" parent="1">
+          <mxGeometry x="-0.09" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="401" />
+              <mxPoint x="330" y="401" />
+            </Array>
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="router-shard2" value="Направляет запрос&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;MongoDB · TCP 27018&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#426779;strokeWidth=1.6;fontColor=#426779;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="mongos" target="shard2-1" parent="1">
+          <mxGeometry x="-0.09" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="695" y="401" />
+              <mxPoint x="950" y="401" />
+            </Array>
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Для &lt;b&gt;GET /{collection_name}/users&lt;/b&gt; API сначала читает Redis. При промахе API запрашивает список через mongos и кеширует ответ на &lt;b&gt;60 секунд&lt;/b&gt;." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontSize=16;fontColor=#435B6B;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="42" y="755" width="1196" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="shard1-2" value="&lt;b&gt;shard1-2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · SECONDARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard1RS">
+          <mxGeometry x="39" y="207" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shard1-2-oplog" value="Читает oplog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#27694E;strokeWidth=1.6;fontColor=#27694E;fontSize=14;labelBackgroundColor=#F3F8F5;align=center;fontFamily=Helvetica;dashed=1;dashPattern=5 4;" edge="1" source="shard1-2" target="zA23MoTUsTF4_91t8viU-2" parent="shard1RS">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="167" />
+              <mxPoint x="242" y="167" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shard1-3" value="&lt;b&gt;shard1-3&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · SECONDARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard1RS">
+          <mxGeometry x="349" y="207" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shard1-3-oplog" value="Читает oplog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#27694E;strokeWidth=1.6;fontColor=#27694E;fontSize=14;labelBackgroundColor=#F3F8F5;align=center;fontFamily=Helvetica;dashed=1;dashPattern=5 4;" edge="1" source="shard1-3" target="zA23MoTUsTF4_91t8viU-2" parent="shard1RS">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="167" />
+              <mxPoint x="338" y="167" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shard2-2" value="&lt;b&gt;shard2-2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · SECONDARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard2RS">
+          <mxGeometry x="39" y="207" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shard2-2-oplog" value="Читает oplog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#27694E;strokeWidth=1.6;fontColor=#27694E;fontSize=14;labelBackgroundColor=#F3F8F5;align=center;fontFamily=Helvetica;dashed=1;dashPattern=5 4;" edge="1" source="shard2-2" target="shard2-1" parent="shard2RS">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="167" />
+              <mxPoint x="242" y="167" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shard2-3" value="&lt;b&gt;shard2-3&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;mongod · SECONDARY&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#27694E;strokeWidth=1.6;fontColor=#154B35;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="shard2RS">
+          <mxGeometry x="349" y="207" width="192" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="shard2-3-oplog" value="Читает oplog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#27694E;strokeWidth=1.6;fontColor=#27694E;fontSize=14;labelBackgroundColor=#F3F8F5;align=center;fontFamily=Helvetica;dashed=1;dashPattern=5 4;" edge="1" source="shard2-3" target="shard2-1" parent="shard2RS">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="167" />
+              <mxPoint x="338" y="167" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="redis" value="&lt;b&gt;redis&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Redis · кеш ответов&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#F9E8E3;strokeColor=#9A412E;strokeWidth=1.6;fontColor=#792F21;fontSize=18;spacing=3;verticalAlign=middle;align=center;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="128" width="184" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="api-cache" value="Читает и сохраняет ответ&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;RESP · TCP 6379&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=block;endFill=1;endSize=8;strokeColor=#9A412E;strokeWidth=1.6;fontColor=#9A412E;fontSize=14;labelBackgroundColor=#FFFFFF;align=center;fontFamily=Helvetica;" edge="1" source="zA23MoTUsTF4_91t8viU-3" target="redis" parent="1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
