@@ -1,0 +1,54 @@
+name: mongo-sharding
+
+x-mongo-image: &mongo-image dh-mirror.gitverse.ru/mongo:8.0
+
+services:
+  configSrv:
+    image: *mongo-image
+    command: ["mongod", "--configsvr", "--replSet", "configRS", "--bind_ip_all"]
+    volumes:
+      - config-data:/data/configdb
+
+  shard1-1:
+    image: *mongo-image
+    command: ["mongod", "--shardsvr", "--replSet", "shard1RS", "--bind_ip_all"]
+    volumes:
+      - shard1-data:/data/db
+
+  shard2-1:
+    image: *mongo-image
+    command: ["mongod", "--shardsvr", "--replSet", "shard2RS", "--bind_ip_all"]
+    volumes:
+      - shard2-data:/data/db
+
+  mongos:
+    image: *mongo-image
+    command: ["mongos", "--configdb", "configRS/configSrv:27019", "--bind_ip_all"]
+    depends_on:
+      - configSrv
+
+  mongo-init:
+    image: *mongo-image
+    command: ["mongosh", "--quiet", "--nodb", "--file", "/init.js"]
+    volumes:
+      - ./scripts/init.js:/init.js:ro
+    depends_on:
+      - mongos
+      - shard1-1
+      - shard2-1
+
+  pymongo-api:
+    build: ./api_app
+    environment:
+      MONGODB_URL: mongodb://mongos:27017
+      MONGODB_DATABASE_NAME: somedb
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+volumes:
+  config-data:
+  shard1-data:
+  shard2-data:
