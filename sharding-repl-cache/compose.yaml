@@ -74,7 +74,10 @@ services:
       retries: 10
 
   pymongo-api:
-    build: ./api_app
+    image: kazhem/pymongo_api:1.0.0
+    command: ["shard_status:app", "--host", "0.0.0.0", "--port", "8080"]
+    volumes:
+      - ./shard_status.py:/app/shard_status.py:ro
     environment:
       MONGODB_URL: mongodb://mongos:27017
       MONGODB_DATABASE_NAME: somedb

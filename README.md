@@ -10,13 +10,18 @@
 
 Понадобятся Docker с командой `docker compose`, не менее 2 CPU и 4 ГБ ОЗУ. Порт приложения по умолчанию — `8080`. Если он занят, перед запуском выполните `export API_PORT=8083`.
 
+Приложение запускается из образа `kazhem/pymongo_api:1.0.0`. Обработчик статуса дополняет JSON образа счётчиками документов и участников по шардам. [Обработчик статуса](sharding-repl-cache/shard_status.py)
+
 Начните в корне репозитория и выполните команды в одном терминале. Корневой `compose.yaml` относится к исходному одноузловому стенду.
 
 ```sh
 cd sharding-repl-cache
-docker compose up -d --build
+docker compose up -d
+docker compose ps -a
 docker compose logs mongo-init
 ```
+
+В `docker compose ps -a` у API, Redis, `mongos`, `configSrv` и шести узлов шардов ожидается статус `Up`. После инициализации `mongo-init` показывает `Exited (0)`.
 
 Сервис `mongo-init` настраивает наборы реплик, регистрирует оба шарда и заполняет `somedb.helloDoc`. На новых томах последняя строка журнала — `В somedb.helloDoc 1000 документов.` После успешного завершения инициализации и проверки Redis Compose запускает API. [Скрипт инициализации](sharding-repl-cache/scripts/init.js)
 

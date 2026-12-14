@@ -4,6 +4,8 @@
 
 ## Запуск
 
+Compose запускает `kazhem/pymongo_api:1.0.0`. Ответ `GET /` дополнен статистикой по шардам. [Обработчик статуса](../sharding-repl-cache/shard_status.py)
+
 Из корня репозитория перейдите в каталог проекта.
 
 ```sh
@@ -13,7 +15,7 @@ cd mongo-sharding-repl
 По умолчанию API доступен на порте `8080`. Для параллельной работы со стендами предыдущих заданий перед запуском выполните `export API_PORT=8082`.
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 docker compose logs mongo-init
 ```
 
