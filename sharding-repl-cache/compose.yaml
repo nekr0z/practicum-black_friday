@@ -1,0 +1,100 @@
+name: sharding-repl-cache
+
+x-mongo-image: &mongo-image dh-mirror.gitverse.ru/mongo:8.0
+
+services:
+  configSrv:
+    image: *mongo-image
+    command: ["mongod", "--configsvr", "--replSet", "configRS", "--bind_ip_all"]
+    volumes:
+      - config-data:/data/configdb
+
+  shard1-1:
+    image: *mongo-image
+    command: &shard1-command ["mongod", "--shardsvr", "--replSet", "shard1RS", "--bind_ip_all"]
+    volumes:
+      - shard1-1-data:/data/db
+
+  shard1-2:
+    image: *mongo-image
+    command: *shard1-command
+    volumes:
+      - shard1-2-data:/data/db
+
+  shard1-3:
+    image: *mongo-image
+    command: *shard1-command
+    volumes:
+      - shard1-3-data:/data/db
+
+  shard2-1:
+    image: *mongo-image
+    command: &shard2-command ["mongod", "--shardsvr", "--replSet", "shard2RS", "--bind_ip_all"]
+    volumes:
+      - shard2-1-data:/data/db
+
+  shard2-2:
+    image: *mongo-image
+    command: *shard2-command
+    volumes:
+      - shard2-2-data:/data/db
+
+  shard2-3:
+    image: *mongo-image
+    command: *shard2-command
+    volumes:
+      - shard2-3-data:/data/db
+
+  mongos:
+    image: *mongo-image
+    command: ["mongos", "--configdb", "configRS/configSrv:27019", "--bind_ip_all"]
+    depends_on:
+      - configSrv
+
+  mongo-init:
+    image: *mongo-image
+    command: ["mongosh", "--quiet", "--nodb", "--file", "/init.js"]
+    volumes:
+      - ./scripts/init.js:/init.js:ro
+    depends_on:
+      - mongos
+      - shard1-1
+      - shard1-2
+      - shard1-3
+      - shard2-1
+      - shard2-2
+      - shard2-3
+
+  redis:
+    image: dh-mirror.gitverse.ru/redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  pymongo-api:
+    image: kazhem/pymongo_api:1.0.0
+    command: ["shard_status:app", "--host", "0.0.0.0", "--port", "8080"]
+    volumes:
+      - ./shard_status.py:/app/shard_status.py:ro
+    environment:
+      MONGODB_URL: mongodb://mongos:27017
+      MONGODB_DATABASE_NAME: somedb
+      REDIS_URL: "redis://redis:6379"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+volumes:
+  config-data:
+  shard1-1-data:
+  shard1-2-data:
+  shard1-3-data:
+  shard2-1-data:
+  shard2-2-data:
+  shard2-3-data:
